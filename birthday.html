@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Favorite Person 💌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #ffe6f0;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      transition: background 0.5s ease;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      padding: 30px;
+      max-width: 450px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      color: #ff5e78;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .heart {
+      font-size: 2.2rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    button {
+      background-color: #ff5e78;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 15px 5px 0 5px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff3f5e;
+    }
+
+    #secondPage {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    ul {
+      text-align: left;
+      margin-top: 15px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #999;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="firstPage">
+      <div class="heart">💖</div>
+      <h1>Hi Swami!</h1>
+      <p>
+        Just wanted to remind you how amazing you are.<br>
+        You make my days brighter, my heart fuller, and my life better. 💕
+      </p>
+      <button onclick="showSecondPage()">Go Ahead ➡️</button>
+    </div>
+<div id="map" style="width: 100%; height: 300px; border-radius: 15px; margin-top: 20px;">
+  <p>Loading map...</p>
+</div>
+    <div id="secondPage">
+      <h1>10 Best Things About You</h1>
+      <ul>
+        <li>1. Your bicepts are so sexy , LOL 😊</li>
+        <li>2. You always know how to cheer me up 💬</li>
+        <li>3. You're incredibly smart and passionate (mostly about me)💡</li>
+        <li>4. You treat me with so much love and care 💖</li>
+        <li>5. You’re my safe place and biggest supporter 🛡️</li>
+        <li>6. You make life feel like an adventure 🌍</li>
+        <li>7. Your laugh is the cutest sound ever 😄</li>
+        <li>8. You’re very considerate about me and my feelings and take care of me 💕</li>
+        <li>9. You’re the most calmest person i have seen 😘</li>
+        <li>10. I feel lucky every day just to be yours 🥰</li>
+            <li>11. You're YOU 🥰</li>
+
+      </ul>
+      <button onclick="playSong()">Play Song 🎵</button>
+      <button onclick="stopSong()">Stop Song ⏹️</button>
+<button onclick="showFirstPage()">⬅️ Back</button>
+
+
+<footer>Love you more than words, always 💌</footer>
+
+    </div>
+  </div>
+
+  <script>
+    // Your fixed coordinates (e.g., your location)
+  const yourLat = 31.932416;
+  const yourLng = 76.7983616;
+
+  // Your Google Maps Embed API key
+  const apiKey = "AIzaSyCpFaZSxzwbGM7_oPE_178DxncjnLs00PM";
+
+  // Function to load the map once we get location
+  function loadMap(visitorLat, visitorLng) {
+    const embedURL = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${visitorLat},${visitorLng}&destination=${yourLat},${yourLng}&mode=driving`;
+
+    document.getElementById("map").innerHTML = `
+      <iframe
+        width="100%"
+        height="100%"
+        style="border:0; border-radius: 15px;"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="${embedURL}">
+      </iframe>
+    `;
+  }
+
+  // Try to get user location
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const visitorLat = position.coords.latitude;
+        const visitorLng = position.coords.longitude;
+        loadMap(visitorLat, visitorLng);
+      },
+      (error) => {
+        document.getElementById("map").innerHTML = `<p style="color:red;">Unable to access location. Please allow location permissions.</p>`;
+      }
+    );
+  } else {
+    document.getElementById("map").innerHTML = `<p style="color:red;">Geolocation not supported by your browser.</p>`;
+  }
+  // Add iframe dynamically
+  map.innerHTML = `<iframe width="100%" height="100%" frameborder="0" style="border:0" 
+    src="${embedURL}" allowfullscreen></iframe>`;
+    function playSong() {
+  const song = document.getElementById("loveSong");
+  song.play();
+}
+
+function stopSong() {
+  const song = document.getElementById("loveSong");
+  song.pause();
+  song.currentTime = 0; // rewind to start
+}
+    function showSecondPage() {
+      document.getElementById("firstPage").style.display = "none";
+      document.getElementById("secondPage").style.display = "block";
+    }
+
+    function showFirstPage() {
+      document.getElementById("secondPage").style.display = "none";
+      document.getElementById("firstPage").style.display = "block";
+    }
+  </script>
+
+  <audio id="loveSong" src="Valam.mp3"></audio>
+
+</body>
+</html>
